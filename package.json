@@ -1,0 +1,22 @@
+{
+  "name": "cypress-ui-api-tests",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "./node_modules/newman/bin/newman.js run postman/P-Store.postman_collection.json --env-var host=https://petstore.swagger.io/v2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/avostretsov/cypress-ui-api-tests.git"
+  },
+  "author": "Alexander Vostretsov",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/avostretsov/cypress-ui-api-tests/issues"
+  },
+  "homepage": "https://github.com/avostretsov/cypress-ui-api-tests#readme",
+  "devDependencies": {
+    "newman": "^5.3.2"
+  }
+}
