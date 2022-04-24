@@ -1,0 +1,962 @@
+{
+	"info": {
+		"_postman_id": "1696544e-d6d3-4ace-8fb7-c87af6107e19",
+		"name": "P-Store",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Add new pet",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const expectedRespTime = pm.collectionVariables.get(\"expectedRespTime\")",
+							"",
+							"const respJson = pm.response.json()",
+							"",
+							"const actualPetId = respJson.id",
+							"const actualPetName = respJson.name",
+							"const actualPetPhotoUrl = respJson.photoUrls",
+							"const expectedPetId = pm.collectionVariables.get(\"pet_id\")",
+							"const expectedPetName = pm.collectionVariables.get(\"pet_name\")",
+							"const expectedPetPhotoUrl = pm.collectionVariables.get(\"pet_photo_url\")",
+							"",
+							"pm.test(`Pet ${actualPetName} successfully added`, () => { ",
+							"  pm.response.to.have.status(200)  ",
+							"})",
+							"",
+							"pm.test(`Response time is less than ${expectedRespTime}ms`, () => {",
+							"    pm.expect(pm.response.responseTime).to.be.below(parseInt(expectedRespTime))",
+							"})",
+							"",
+							"pm.test(`Response body includes expected pet\\'s ID ${expectedPetId}`, () => {",
+							"    pm.expect(parseInt(expectedPetId)).to.eql(actualPetId)",
+							"})",
+							"",
+							"pm.test(`Response body includes expected pet\\'s name ${expectedPetName}`, () => {",
+							"    pm.expect(actualPetName).to.eql(expectedPetName)",
+							"})",
+							"",
+							"pm.test(`Response body includes expected pet\\'s photo url ${expectedPetPhotoUrl}`, () => {",
+							"    pm.expect(actualPetPhotoUrl).to.include(expectedPetPhotoUrl)",
+							"})",
+							"",
+							"pm.test('Pet\\'s status is set to available', () => {",
+							"    pm.expect(respJson.status).to.eql('available')",
+							"})",
+							""
+						],
+						"type": "text/javascript"
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"pm.collectionVariables.set(\"pet_id\", pm.collectionVariables.replaceIn(\"{{$timestamp}}\"))",
+							"pm.collectionVariables.set(\"pet_name\", pm.collectionVariables.replaceIn(\"{{$randomFirstName}}\"))",
+							"pm.collectionVariables.set(\"pet_photo_url\", pm.collectionVariables.replaceIn(\"{{$randomAnimalsImage}}\"))"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "accept",
+						"value": "application/json"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"id\": \"{{pet_id}}\",\n  \"name\": \"{{pet_name}}\",\n  \"photoUrls\": [\n    \"{{pet_photo_url}}\"\n  ],\n\n  \"status\": \"available\"\n}"
+				},
+				"url": {
+					"raw": "{{host}}/pet",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"pet"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "200",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"{{pet_name}}\",\n  \"photoUrls\": [\n    \"{{pet_photo_url}}\"\n  ],\n\n  \"status\": \"available\"\n}"
+						},
+						"url": {
+							"raw": "{{host}}/pet",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"pet"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Date",
+							"value": "Sat, 23 Apr 2022 07:14:31 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "*"
+						},
+						{
+							"key": "Access-Control-Allow-Methods",
+							"value": "GET, POST, DELETE, PUT"
+						},
+						{
+							"key": "Access-Control-Allow-Headers",
+							"value": "Content-Type, api_key, Authorization"
+						},
+						{
+							"key": "Server",
+							"value": "Jetty(9.2.9.v20150224)"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\": 9223372000001109769,\n    \"name\": \"Astrid\",\n    \"photoUrls\": [\n        \"http://placeimg.com/640/480/animals\"\n    ],\n    \"tags\": [],\n    \"status\": \"available\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Update pet - status pending",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const expectedRespTime = pm.collectionVariables.get(\"expectedRespTime\")",
+							"",
+							"const respJson = pm.response.json()",
+							"",
+							"const actualPetId = respJson.id",
+							"const actualPetName = respJson.name",
+							"const actualPetPhotoUrl = respJson.photoUrls",
+							"const expectedPetId = pm.collectionVariables.get(\"pet_id\")",
+							"const expectedPetName = pm.collectionVariables.get(\"pet_name\")",
+							"const expectedPetPhotoUrl = pm.collectionVariables.get(\"pet_photo_url\")",
+							"",
+							"pm.test(`Pet ${actualPetName} successfully updated`, () => { ",
+							"  pm.response.to.have.status(200)  ",
+							"})",
+							"",
+							"pm.test(`Response time is less than ${expectedRespTime}ms`, () => {",
+							"    pm.expect(pm.response.responseTime).to.be.below(parseInt(expectedRespTime))",
+							"})",
+							"",
+							"pm.test(`Response body includes expected pet\\'s ID ${expectedPetId}`, () => {",
+							"    pm.expect(parseInt(expectedPetId)).to.eql(actualPetId)",
+							"})",
+							"",
+							"pm.test(`Response body includes expected pet\\'s name ${expectedPetName}`, () => {",
+							"    pm.expect(actualPetName).to.eql(expectedPetName)",
+							"})",
+							"",
+							"pm.test(`Response body includes expected pet\\'s photo url ${expectedPetPhotoUrl}`, () => {",
+							"    pm.expect(actualPetPhotoUrl).to.include(expectedPetPhotoUrl)",
+							"})",
+							"",
+							"pm.test('Pet\\'s status is set to pending', () => {",
+							"    pm.expect(respJson.status).to.eql('pending')",
+							"})",
+							"",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "accept",
+						"value": "application/json"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"id\": {{pet_id}},\n  \"name\": \"{{pet_name}}\",\n  \"photoUrls\": [\n    \"{{pet_photo_url}}\"\n  ],\n  \"status\": \"pending\"\n}"
+				},
+				"url": {
+					"raw": "{{host}}/pet",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"pet"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "200",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": {{pet_id}},\n  \"name\": \"{{pet_name}}\",\n  \"photoUrls\": [\n    \"{{pet_photo_url}}\"\n  ],\n  \"status\": \"pending\"\n}"
+						},
+						"url": {
+							"raw": "{{host}}/pet",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"pet"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Date",
+							"value": "Sat, 23 Apr 2022 07:20:34 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "*"
+						},
+						{
+							"key": "Access-Control-Allow-Methods",
+							"value": "GET, POST, DELETE, PUT"
+						},
+						{
+							"key": "Access-Control-Allow-Headers",
+							"value": "Content-Type, api_key, Authorization"
+						},
+						{
+							"key": "Server",
+							"value": "Jetty(9.2.9.v20150224)"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\": 9223372000001109769,\n    \"name\": \"Astrid\",\n    \"photoUrls\": [\n        \"http://placeimg.com/640/480/animals\"\n    ],\n    \"tags\": [],\n    \"status\": \"pending\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Find pet by id",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const expectedRespTime = pm.collectionVariables.get(\"expectedRespTime\")",
+							"",
+							"const respJson = pm.response.json()",
+							"",
+							"pm.test(`Response time is less than ${expectedRespTime}ms`, () => {",
+							"    pm.expect(pm.response.responseTime).to.be.below(parseInt(expectedRespTime))",
+							"})",
+							"",
+							"if (!pm.collectionVariables.get('pet_deleted')) {",
+							"",
+							"    const actualPetId = respJson.id",
+							"    const actualPetName = respJson.name",
+							"    const actualPetPhotoUrl = respJson.photoUrls",
+							"    const expectedPetId = pm.collectionVariables.get(\"pet_id\")",
+							"    const expectedPetName = pm.collectionVariables.get(\"pet_name\")",
+							"    const expectedPetPhotoUrl = pm.collectionVariables.get(\"pet_photo_url\")",
+							"",
+							"    pm.test(`Pet with id ${expectedPetId} found`, () => { ",
+							"        pm.response.to.have.status(200)  ",
+							"    })",
+							"",
+							"    pm.test(`Response body includes expected pet\\'s ID ${expectedPetId}`, () => {",
+							"        pm.expect(parseInt(expectedPetId)).to.eql(actualPetId)",
+							"    })",
+							"",
+							"    pm.test(`Response body includes expected pet\\'s name ${expectedPetName}`, () => {",
+							"        pm.expect(actualPetName).to.eql(expectedPetName)",
+							"    })",
+							"",
+							"    pm.test(`Response body includes expected pet\\'s photo url ${expectedPetPhotoUrl}`, () => {",
+							"        pm.expect(actualPetPhotoUrl).to.include(expectedPetPhotoUrl)",
+							"    })",
+							"",
+							"    pm.test('Pet\\'s status is set to pending', () => {",
+							"        pm.expect(respJson.status).to.eql('pending')",
+							"    })",
+							"    ",
+							"} else {",
+							"",
+							"    pm.test(\"Status code is 404\", () => {",
+							"        pm.response.to.have.status(404)",
+							"    })",
+							"",
+							"    pm.test('Response includes message \"Pet not found\"', () => {",
+							"        pm.expect(respJson.message).to.eql('Pet not found')",
+							"    })",
+							"",
+							"    postman.setNextRequest(null)",
+							"}"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{host}}/pet/{{pet_id}}",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"pet",
+						"{{pet_id}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "200",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "https://petstore.swagger.io/v2/pet/{{pet_id}}",
+							"protocol": "https",
+							"host": [
+								"petstore",
+								"swagger",
+								"io"
+							],
+							"path": [
+								"v2",
+								"pet",
+								"{{pet_id}}"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Date",
+							"value": "Sat, 23 Apr 2022 22:20:40 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "*"
+						},
+						{
+							"key": "Access-Control-Allow-Methods",
+							"value": "GET, POST, DELETE, PUT"
+						},
+						{
+							"key": "Access-Control-Allow-Headers",
+							"value": "Content-Type, api_key, Authorization"
+						},
+						{
+							"key": "Server",
+							"value": "Jetty(9.2.9.v20150224)"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"id\": 9223372016900001921,\n    \"name\": \"Jevon\",\n    \"photoUrls\": [\n        \"http://placeimg.com/640/480/animals\"\n    ],\n    \"tags\": [],\n    \"status\": \"pending\"\n}"
+				},
+				{
+					"name": "404",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "https://petstore.swagger.io/v2/pet/{{pet_id}}",
+							"protocol": "https",
+							"host": [
+								"petstore",
+								"swagger",
+								"io"
+							],
+							"path": [
+								"v2",
+								"pet",
+								"{{pet_id}}"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Date",
+							"value": "Sun, 24 Apr 2022 00:36:44 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "*"
+						},
+						{
+							"key": "Access-Control-Allow-Methods",
+							"value": "GET, POST, DELETE, PUT"
+						},
+						{
+							"key": "Access-Control-Allow-Headers",
+							"value": "Content-Type, api_key, Authorization"
+						},
+						{
+							"key": "Server",
+							"value": "Jetty(9.2.9.v20150224)"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"code\": 1,\n    \"type\": \"error\",\n    \"message\": \"Pet not found\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Update pet - status sold",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const expectedRespTime = pm.collectionVariables.get(\"expectedRespTime\")",
+							"const respJson = pm.response.json()",
+							"const expectedPetId = pm.collectionVariables.get(\"pet_id\")",
+							"",
+							"",
+							"pm.test(\"Status code is 200\", () => {",
+							"    pm.response.to.have.status(200)",
+							"})",
+							"",
+							"pm.test(`Response time is less than ${expectedRespTime}ms`, () => {",
+							"    pm.expect(pm.response.responseTime).to.be.below(parseInt(expectedRespTime))",
+							"})",
+							"",
+							"pm.test(`Response includes message with pet\\'s ID: ${expectedPetId}`, () => {",
+							"    pm.expect(respJson.message).to.eql(expectedPetId)",
+							"})"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "accept",
+						"value": "application/json"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/x-www-form-urlencoded"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "status",
+							"value": "sold",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{host}}/pet/{{pet_id}}",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"pet",
+						"{{pet_id}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "200",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/x-www-form-urlencoded"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "status",
+									"value": "sold",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{host}}/pet/{{pet_id}}",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"pet",
+								"{{pet_id}}"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Date",
+							"value": "Sat, 23 Apr 2022 22:24:08 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "*"
+						},
+						{
+							"key": "Access-Control-Allow-Methods",
+							"value": "GET, POST, DELETE, PUT"
+						},
+						{
+							"key": "Access-Control-Allow-Headers",
+							"value": "Content-Type, api_key, Authorization"
+						},
+						{
+							"key": "Server",
+							"value": "Jetty(9.2.9.v20150224)"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"code\": 200,\n    \"type\": \"unknown\",\n    \"message\": \"9223372016900001921\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Find pet by status - sold",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const expectedRespTime = pm.collectionVariables.get(\"expectedRespTime\")",
+							"const respJson = pm.response.json()",
+							"",
+							"const expectedPetName = pm.collectionVariables.get(\"pet_name\")",
+							"const expectedPetId = pm.collectionVariables.get(\"pet_id\")",
+							"const expectedPetPhotoUrl = pm.collectionVariables.get(\"pet_photo_url\")",
+							"const petObj = respJson.filter(el => el.id === parseInt(expectedPetId))",
+							"",
+							"pm.test(\"Status code is 200\", () => {",
+							"    pm.response.to.have.status(200)",
+							"})",
+							"",
+							"pm.test(\"Response body includes expected pet\\'s object\", () => {",
+							"    pm.expect(petObj[0]).to.exist",
+							"})",
+							"",
+							"pm.test(`Pet\\'s object in response includes expected pet\\'s ID ${expectedPetId}`, () => {",
+							"    pm.expect(petObj[0].id).to.eql(parseInt(expectedPetId))",
+							"})",
+							"",
+							"pm.test(`Pet\\'s object in response includes expected pet\\'s name ${expectedPetName}`, () => {",
+							"    pm.expect(petObj[0].name).to.eql(expectedPetName)",
+							"})",
+							"",
+							"pm.test(`Pet\\'s object in response includes expected pet\\'s photo url ${expectedPetPhotoUrl}`, () => {",
+							"    pm.expect(petObj[0].photoUrls).to.include(expectedPetPhotoUrl)",
+							"})",
+							"",
+							"pm.test('Pet\\'s status is set to sold', () => {",
+							"    pm.expect(petObj[0].status).to.eql('sold')",
+							"})",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{host}}/pet/findByStatus?status=sold",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"pet",
+						"findByStatus"
+					],
+					"query": [
+						{
+							"key": "status",
+							"value": "sold"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "200",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{host}}/pet/findByStatus?status=sold",
+							"host": [
+								"{{host}}"
+							],
+							"path": [
+								"pet",
+								"findByStatus"
+							],
+							"query": [
+								{
+									"key": "status",
+									"value": "sold"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Date",
+							"value": "Sat, 23 Apr 2022 22:24:35 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "*"
+						},
+						{
+							"key": "Access-Control-Allow-Methods",
+							"value": "GET, POST, DELETE, PUT"
+						},
+						{
+							"key": "Access-Control-Allow-Headers",
+							"value": "Content-Type, api_key, Authorization"
+						},
+						{
+							"key": "Server",
+							"value": "Jetty(9.2.9.v20150224)"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"id\": 33845545,\n        \"category\": {\n            \"id\": -13100367,\n            \"name\": \"deserunt aute irure\"\n        },\n        \"name\": \"doggie\",\n        \"photoUrls\": [\n            \"dolore reprehenderit adipisicing sed\",\n            \"tempor irure consectetur amet\"\n        ],\n        \"tags\": [\n            {\n                \"id\": -43225306,\n                \"name\": \"laborum proident Excepteur\"\n            },\n            {\n                \"id\": -7466415,\n                \"name\": \"ut in cupidatat laboris\"\n            }\n        ],\n        \"status\": \"sold\"\n    },\n    {\n        \"id\": 9223372016900001857,\n        \"category\": {\n            \"id\": 26052472,\n            \"name\": \"quis labore id do\"\n        },\n        \"name\": \"doggie\",\n        \"photoUrls\": [\n            \"deserunt nostrud n\",\n            \"\"\n        ],\n        \"tags\": [\n            {\n                \"id\": 9084274,\n                \"name\": \"Ut ea cupidatat consectetur laboris\"\n            },\n            {\n                \"id\": 84195358,\n                \"name\": \"sint aliquip consectetur\"\n            }\n        ],\n        \"status\": \"sold\"\n    },\n    {\n        \"id\": 24572652,\n        \"category\": {\n            \"id\": 70314021,\n            \"name\": \"adipisicing dolore\"\n        },\n        \"name\": \"doggie\",\n        \"photoUrls\": [\n            \"magna dolor Ut in\",\n            \"in eiusm\"\n        ],\n        \"tags\": [\n            {\n                \"id\": 85643839,\n                \"name\": \"aliquip sit dolor\"\n            },\n            {\n                \"id\": -89364963,\n                \"name\": \"elit id reprehenderit eiusmod exercitation\"\n            }\n        ],\n        \"status\": \"sold\"\n    },\n    {\n        \"id\": 23327731,\n        \"category\": {\n            \"id\": -92357313,\n            \"name\": \"reprehenderit ut nostrud ut\"\n        },\n        \"name\": \"doggie\",\n        \"photoUrls\": [\n            \"Lorem laboris\",\n            \"laboris\"\n        ],\n        \"tags\": [\n            {\n                \"id\": 89386643,\n                \"name\": \"elit esse cillum\"\n            },\n            {\n                \"id\": -23396785,\n                \"name\": \"minim consectetur\"\n            }\n        ],\n        \"status\": \"sold\"\n    },\n    {\n        \"id\": 9223372016900001865,\n        \"category\": {\n            \"id\": 95673763,\n            \"name\": \"et eiusm\"\n        },\n        \"name\": \"doggie\",\n        \"photoUrls\": [\n            \"laboris labore i\",\n            \"sint dolor consequat\"\n        ],\n        \"tags\": [\n            {\n                \"id\": 45098116,\n                \"name\": \"dolor Excepteur\"\n            },\n            {\n                \"id\": -51366881,\n                \"name\": \"eiusmod aute minim in\"\n            }\n        ],\n        \"status\": \"sold\"\n    },\n    {\n        \"id\": 9223372016900001871,\n        \"category\": {\n            \"id\": 45019581,\n            \"name\": \"ad proident\"\n        },\n        \"name\": \"doggie\",\n        \"photoUrls\": [\n            \"deserunt minim\",\n            \"deserunt tempor in ullamco voluptate\"\n        ],\n        \"tags\": [\n            {\n                \"id\": -75980840,\n                \"name\": \"quis cupidatat\"\n            },\n            {\n                \"id\": 78386937,\n                \"name\": \"in veniam commodo aliqua adipisicing\"\n            }\n        ],\n        \"status\": \"sold\"\n    },\n    {\n        \"id\": 38480305,\n        \"category\": {\n            \"id\": -59161747,\n            \"name\": \"Duis voluptate consequat\"\n        },\n        \"name\": \"doggie\",\n        \"photoUrls\": [\n            \"ex enim \",\n            \"nisi est\"\n        ],\n        \"tags\": [\n            {\n                \"id\": 49121599,\n                \"name\": \"non anim exercitation\"\n            },\n            {\n                \"id\": 2672065,\n                \"name\": \"sint\"\n            }\n        ],\n        \"status\": \"sold\"\n    },\n    {\n        \"id\": 61941448,\n        \"category\": {\n            \"id\": -50713620,\n            \"name\": \"ut mollit nulla\"\n        },\n        \"name\": \"doggie\",\n        \"photoUrls\": [\n            \"id enim\",\n            \"ipsum ullamco officia\"\n        ],\n        \"tags\": [\n            {\n                \"id\": -79252701,\n                \"name\": \"est sunt\"\n            },\n            {\n                \"id\": 4674489,\n                \"name\": \"eiusmod\"\n            }\n        ],\n        \"status\": \"sold\"\n    },\n    {\n        \"id\": 9223372016900001880,\n        \"category\": {\n            \"id\": 182334,\n            \"name\": \"officia eiusmod\"\n        },\n        \"name\": \"doggie\",\n        \"photoUrls\": [\n            \"aute sint qui ullamco\",\n            \"labore\"\n        ],\n        \"tags\": [\n            {\n                \"id\": 72234058,\n                \"name\": \"nostrud\"\n            },\n            {\n                \"id\": -24512131,\n                \"name\": \"exercitation fugiat laborum\"\n            }\n        ],\n        \"status\": \"sold\"\n    },\n    {\n        \"id\": 22061989,\n        \"category\": {\n            \"id\": 74991505,\n            \"name\": \"22222222222\"\n        },\n        \"name\": \"doggie\",\n        \"photoUrls\": [\n            \"ea commodo magna consectetur\",\n            \"in id eiusmod\"\n        ],\n        \"tags\": [\n            {\n                \"id\": 65746043,\n                \"name\": \"dolor sint123\"\n            },\n            {\n                \"id\": -8134129,\n                \"name\": \"gled\"\n            }\n        ],\n        \"status\": \"sold\"\n    },\n    {\n        \"id\": 9223372016900001888,\n        \"category\": {\n            \"id\": 56425022,\n            \"name\": \"dol\"\n        },\n        \"name\": \"doggie\",\n        \"photoUrls\": [\n            \"irure Duis aliquip\",\n            \"velit fugiat in\"\n        ],\n        \"tags\": [\n            {\n                \"id\": 8252994,\n                \"name\": \"dolor amet\"\n            },\n            {\n                \"id\": 45116039,\n                \"name\": \"in ea quis\"\n            }\n        ],\n        \"status\": \"sold\"\n    },\n    {\n        \"id\": 82188160,\n        \"category\": {\n            \"id\": 81640824,\n            \"name\": \"nisi exercitation reprehenderit dolore\"\n        },\n        \"name\": \"doggie\",\n        \"photoUrls\": [\n            \"proident eu enim\",\n            \"mollit cillum nisi\"\n        ],\n        \"tags\": [\n            {\n                \"id\": 6316356,\n                \"name\": \"laborum magn\"\n            },\n            {\n                \"id\": 73149614,\n                \"name\": \"veniam fugiat amet si\"\n            }\n        ],\n        \"status\": \"sold\"\n    },\n    {\n        \"id\": 9223372016900001904,\n        \"category\": {\n            \"id\": -78160617,\n            \"name\": \"ut in dolor\"\n        },\n        \"name\": \"doggie\",\n        \"photoUrls\": [\n            \"est Lorem\",\n            \"exercitation minim\"\n        ],\n        \"tags\": [\n            {\n                \"id\": -9951088,\n                \"name\": \"eu dolore\"\n            },\n            {\n                \"id\": 73630427,\n                \"name\": \"culpa mollit\"\n            }\n        ],\n        \"status\": \"sold\"\n    },\n    {\n        \"id\": 90369791,\n        \"category\": {\n            \"id\": -28594492,\n            \"name\": \"ad\"\n        },\n        \"name\": \"doggie\",\n        \"photoUrls\": [\n            \"nulla ipsum dolor\",\n            \"cillum\"\n        ],\n        \"tags\": [\n            {\n                \"id\": 16964237,\n                \"name\": \"velit aliquip occaecat voluptate\"\n            },\n            {\n                \"id\": -32143651,\n                \"name\": \"sed nulla sint\"\n            }\n        ],\n        \"status\": \"sold\"\n    },\n    {\n        \"id\": 9223372016900001908,\n        \"category\": {\n            \"id\": -27322073,\n            \"name\": \"in nulla\"\n        },\n        \"name\": \"doggie\",\n        \"photoUrls\": [\n            \"laborum nostrud nisi\",\n            \"velit\"\n        ],\n        \"tags\": [\n            {\n                \"id\": 54262278,\n                \"name\": \"nostrud in elit do Excepteur\"\n            },\n            {\n                \"id\": 78506224,\n                \"name\": \"pariatur eu ex\"\n            }\n        ],\n        \"status\": \"sold\"\n    },\n    {\n        \"id\": 4049856,\n        \"category\": {\n            \"id\": 19680611,\n            \"name\": \"esse\"\n        },\n        \"name\": \"doggie\",\n        \"photoUrls\": [\n            \"incididunt dolore qui sit\",\n            \"proident qui Ut minim ullamco\"\n        ],\n        \"tags\": [\n            {\n                \"id\": -69579116,\n                \"name\": \"ea deserunt\"\n            },\n            {\n                \"id\": 49174622,\n                \"name\": \"occaecat Duis eu est Lorem\"\n            }\n        ],\n        \"status\": \"sold\"\n    },\n    {\n        \"id\": 15305561,\n        \"category\": {\n            \"id\": -90885421,\n            \"name\": \"ut amet\"\n        },\n        \"name\": \"doggie\",\n        \"photoUrls\": [\n            \"cupidatat\",\n            \"Duis velit\"\n        ],\n        \"tags\": [\n            {\n                \"id\": 10442336,\n                \"name\": \"do sint consectetur nostrud\"\n            },\n            {\n                \"id\": 31911453,\n                \"name\": \"nostrud fugiat incididunt\"\n            }\n        ],\n        \"status\": \"sold\"\n    },\n    {\n        \"id\": 87705905,\n        \"category\": {\n            \"id\": 22032096,\n            \"name\": \"reprehenderit in minim\"\n        },\n        \"name\": \"doggie\",\n        \"photoUrls\": [\n            \"cillum Ut \",\n            \"et adipisicing consequat\"\n        ],\n        \"tags\": [\n            {\n                \"id\": -14103627,\n                \"name\": \"reprehenderit\"\n            },\n            {\n                \"id\": 47181501,\n                \"name\": \"occaecat\"\n            }\n        ],\n        \"status\": \"sold\"\n    },\n    {\n        \"id\": 33377689,\n        \"category\": {\n            \"id\": -5871190,\n            \"name\": \"in voluptate velit proident\"\n        },\n        \"name\": \"doggie\",\n        \"photoUrls\": [\n            \"amet in\",\n            \"aute in\"\n        ],\n        \"tags\": [\n            {\n                \"id\": -26593919,\n                \"name\": \"tempor eiusmod ipsum\"\n            },\n            {\n                \"id\": 78722837,\n                \"name\": \"in sit ullamco aliqua qui\"\n            }\n        ],\n        \"status\": \"sold\"\n    },\n    {\n        \"id\": 2713371,\n        \"category\": {\n            \"id\": 57034281,\n            \"name\": \"elit irure officia ad\"\n        },\n        \"name\": \"doggie\",\n        \"photoUrls\": [\n            \"Lorem dolore\",\n            \"est amet Ut dolore\"\n        ],\n        \"tags\": [\n            {\n                \"id\": -47342458,\n                \"name\": \"anim aute fugiat nisi nostrud\"\n            },\n            {\n                \"id\": 43426268,\n                \"name\": \"dolor deserunt\"\n            }\n        ],\n        \"status\": \"sold\"\n    },\n    {\n        \"id\": 450,\n        \"category\": {\n            \"id\": 0,\n            \"name\": \"dog\"\n        },\n        \"name\": \"Ellie\",\n        \"photoUrls\": [\n            \"string\"\n        ],\n        \"tags\": [\n            {\n                \"id\": 0,\n                \"name\": \"string\"\n            }\n        ],\n        \"status\": \"sold\"\n    },\n    {\n        \"id\": 49199499,\n        \"category\": {\n            \"id\": 20305865,\n            \"name\": \"et cupidatat nisi incididunt\"\n        },\n        \"name\": \"doggie\",\n        \"photoUrls\": [\n            \"sunt esse consequat\",\n            \"Ut nostrud anim adipisicing\"\n        ],\n        \"tags\": [\n            {\n                \"id\": 33995919,\n                \"name\": \"tempor non nostrud\"\n            },\n            {\n                \"id\": -54707686,\n                \"name\": \"qui pariatur\"\n            }\n        ],\n        \"status\": \"sold\"\n    },\n    {\n        \"id\": 9223372016900001921,\n        \"name\": \"Jevon\",\n        \"photoUrls\": [\n            \"http://placeimg.com/640/480/animals\"\n        ],\n        \"tags\": [],\n        \"status\": \"sold\"\n    }\n]"
+				}
+			]
+		},
+		{
+			"name": "Delete pet",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const expectedRespTime = pm.collectionVariables.get(\"expectedRespTime\")",
+							"const respJson = pm.response.json()",
+							"const expectedPetId = pm.collectionVariables.get(\"pet_id\")",
+							"",
+							"",
+							"pm.test(`Pet with ID: ${expectedPetId} sccessfully deleted`, () => {",
+							"    pm.response.to.have.status(200)",
+							"})",
+							"",
+							"pm.test(`Response time is less than ${expectedRespTime}ms`, () => {",
+							"    pm.expect(pm.response.responseTime).to.be.below(parseInt(expectedRespTime))",
+							"})",
+							"",
+							"pm.test(`Response includes message with pet\\'s ID: ${expectedPetId}`, () => {",
+							"    pm.expect(respJson.message).to.eql(expectedPetId)",
+							"})",
+							"",
+							"pm.collectionVariables.set(\"pet_deleted\", true)",
+							"",
+							"postman.setNextRequest(\"Find pet by id\")"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{host}}/pet/{{pet_id}}",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"pet",
+						"{{pet_id}}"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "200",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "https://petstore.swagger.io/v2/pet/{{pet_id}}",
+							"protocol": "https",
+							"host": [
+								"petstore",
+								"swagger",
+								"io"
+							],
+							"path": [
+								"v2",
+								"pet",
+								"{{pet_id}}"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Date",
+							"value": "Sat, 23 Apr 2022 22:19:17 GMT"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						},
+						{
+							"key": "Transfer-Encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "*"
+						},
+						{
+							"key": "Access-Control-Allow-Methods",
+							"value": "GET, POST, DELETE, PUT"
+						},
+						{
+							"key": "Access-Control-Allow-Headers",
+							"value": "Content-Type, api_key, Authorization"
+						},
+						{
+							"key": "Server",
+							"value": "Jetty(9.2.9.v20150224)"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"code\": 200,\n    \"type\": \"unknown\",\n    \"message\": \"9223372036854775807\"\n}"
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "expectedRespTime",
+			"value": "1000",
+			"type": "string"
+		},
+		{
+			"key": "pet_id",
+			"value": ""
+		},
+		{
+			"key": "pet_name",
+			"value": ""
+		},
+		{
+			"key": "pet_photo_url",
+			"value": ""
+		},
+		{
+			"key": "pet_deleted",
+			"value": ""
+		}
+	]
+}
