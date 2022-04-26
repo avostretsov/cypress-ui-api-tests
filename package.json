@@ -4,7 +4,15 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "./node_modules/newman/bin/newman.js run postman/P-Store.postman_collection.json --env-var host=https://petstore.swagger.io/v2"
+    "test": "npm run nm:run && npm run cy:run",
+    "cy:open": "./node_modules/.bin/cypress open",
+    "cy:run": "./node_modules/.bin/cypress run",
+    "cy:run-headed": "./node_modules/.bin/cypress run --headed",
+    "cy:run-login": "./node_modules/.bin/cypress run --headed --spec \"cypress/integration/login.spec.js\" --spec \"cypress/integration/login.spec.js\"",
+    "cy:run-inventory": "./node_modules/.bin/cypress run --headed --spec \"cypress/integration/login.spec.js\" --spec \"cypress/integration/inventory.spec.js\"",
+    "cy:run-shopping-cart": "./node_modules/.bin/cypress run --headed --spec \"cypress/integration/login.spec.js\" --spec \"cypress/integration/shopping-cart.spec.js\"",
+    "cy:run-checkout": "./node_modules/.bin/cypress run --headed --spec \"cypress/integration/login.spec.js\" --spec \"cypress/integration/checkout.spec.js\"",
+    "nm:run": "./node_modules/newman/bin/newman.js run postman/P-Store.postman_collection.json --env-var host=https://petstore.swagger.io/v2"
   },
   "repository": {
     "type": "git",
@@ -17,6 +25,8 @@
   },
   "homepage": "https://github.com/avostretsov/cypress-ui-api-tests#readme",
   "devDependencies": {
+    "@faker-js/faker": "^6.2.0",
+    "cypress": "^9.5.4",
     "newman": "^5.3.2"
   }
 }
