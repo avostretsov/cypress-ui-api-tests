@@ -7,23 +7,26 @@ describe('Inventory page', () => {
         .its('length').should('be.above', 0)
     })
     context('First item should include', () => {
+        beforeEach(() => {
+            cy.get('.inventory_item').first().as('firstItem')
+        })
         it('image', () => {
-            cy.get('.inventory_item_img').eq(1).should('have.attr', 'src')
+            cy.get('@firstItem').find('.inventory_item_img').find('.inventory_item_img').should('have.attr', 'src')
         })
         it('name', () => {
-            cy.get('.inventory_item_name').first().invoke('text')
+            cy.get('@firstItem').find('.inventory_item_name').invoke('text')
             .should('exist')
         })
         it('description', () => {
-            cy.get('.inventory_item_description').first().invoke('text')
+            cy.get('@firstItem').find('.inventory_item_description').invoke('text')
             .should('exist')
         })
         it('price', () => {
-            cy.get('.inventory_item_price').first().invoke('text')
+            cy.get('@firstItem').find('.inventory_item_price').invoke('text')
             .should('exist')
         })
         it('functioning Add to Cart button', () => {
-            cy.get('.btn_inventory').first().as('firstItemAddToCartBtn').click()
+            cy.get('@firstItem').find('.btn_inventory').as('firstItemAddToCartBtn').click()
             cy.get('@firstItemAddToCartBtn').should('have.text', 'Remove')
             cy.contains('.shopping_cart_badge', 1)
         })
