@@ -11,7 +11,7 @@ describe('Inventory page', () => {
             cy.get('.inventory_item').first().as('firstItem')
         })
         it('image', () => {
-            cy.get('@firstItem').find('.inventory_item_img').find('.inventory_item_img').should('have.attr', 'src')
+            cy.get('@firstItem').find('.inventory_item_img .inventory_item_img').should('have.attr', 'src')
         })
         it('name', () => {
             cy.get('@firstItem').find('.inventory_item_name').invoke('text')
