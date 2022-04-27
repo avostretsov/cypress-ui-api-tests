@@ -8,10 +8,10 @@
     "cy:open": "./node_modules/.bin/cypress open",
     "cy:run": "./node_modules/.bin/cypress run",
     "cy:run-headed": "./node_modules/.bin/cypress run --headed",
-    "cy:run-login": "./node_modules/.bin/cypress run --headed --spec \"cypress/integration/login.spec.js\" --spec \"cypress/integration/login.spec.js\"",
-    "cy:run-inventory": "./node_modules/.bin/cypress run --headed --spec \"cypress/integration/login.spec.js\" --spec \"cypress/integration/inventory.spec.js\"",
-    "cy:run-shopping-cart": "./node_modules/.bin/cypress run --headed --spec \"cypress/integration/login.spec.js\" --spec \"cypress/integration/shopping-cart.spec.js\"",
-    "cy:run-checkout": "./node_modules/.bin/cypress run --headed --spec \"cypress/integration/login.spec.js\" --spec \"cypress/integration/checkout.spec.js\"",
+    "cy:run-login": "./node_modules/.bin/cypress run --headed --spec \"cypress/integration/login.spec.js\" --spec \"cypress/integration/1-login.spec.js\"",
+    "cy:run-inventory": "./node_modules/.bin/cypress run --headed --spec \"cypress/integration/login.spec.js\" --spec \"cypress/integration/2-inventory.spec.js\"",
+    "cy:run-shopping-cart": "./node_modules/.bin/cypress run --headed --spec \"cypress/integration/login.spec.js\" --spec \"cypress/integration/3-shopping-cart.spec.js\"",
+    "cy:run-checkout": "./node_modules/.bin/cypress run --headed --spec \"cypress/integration/login.spec.js\" --spec \"cypress/integration/4-checkout.spec.js\"",
     "nm:run": "./node_modules/newman/bin/newman.js run postman/P-Store.postman_collection.json --env-var host=https://petstore.swagger.io/v2 -r htmlextra,cli"
   },
   "repository": {

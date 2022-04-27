@@ -9,3 +9,9 @@ Cypress.Commands.add('login', (username, password) => {
 Cypress.Commands.add('verifyError', (errMessage) => {
   cy.contains('[data-test="error"]', errMessage)
 })
+Cypress.Commands.add('addFirstItemIfNotAdded', () => {
+  cy.get('.inventory_item').first().find('.btn_inventory')
+  .as('firstItemBtn').invoke('text').then(text => {
+    if (text === 'Add to cart')  cy.get('@firstItemBtn').click()
+  })
+})
