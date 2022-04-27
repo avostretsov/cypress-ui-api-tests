@@ -11,5 +11,11 @@
     "overwrite": false,
     "html": false,
     "json": true
-  }
+  },
+  "testFiles": [
+    "login.spec.js",
+    "inventory.spec.js",
+    "shopping-cart.spec.js",
+    "checkout.spec.js"
+  ]
 }
