@@ -3,3 +3,6 @@ node_modules/
 
 # Newman reports
 newman/
+
+# Cypress reports
+reports/

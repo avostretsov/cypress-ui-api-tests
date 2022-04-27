@@ -6,26 +6,45 @@ describe('Inventory page', () => {
         cy.get('.inventory_item')
         .its('length').should('be.above', 0)
     })
-    context('First item should include', () => {
-        it('image', () => {
-            cy.get('.inventory_item_img').eq(1).should('have.attr', 'src')
+    context('Each item should include', () => {
+        beforeEach(() => {
+            cy.get('.inventory_item').as('inventoryItems')
         })
-        it('name', () => {
-            cy.get('.inventory_item_name').first().invoke('text')
-            .should('exist')
+
+        it('jpg image', () => {
+            cy.get('@inventoryItems').each($el => {
+                cy.wrap($el).find('.inventory_item_img .inventory_item_img')
+                .should('have.attr', 'src')
+                .and('include', '.jpg')
+            })
         })
-        it('description', () => {
-            cy.get('.inventory_item_description').first().invoke('text')
-            .should('exist')
+        it('product name', () => {
+            cy.get('@inventoryItems').each($el => {
+                cy.wrap($el).find('.inventory_item_name').invoke('text').should('exist')
+            })
         })
-        it('price', () => {
-            cy.get('.inventory_item_price').first().invoke('text')
-            .should('exist')
+        it('product description', () => {
+            cy.get('@inventoryItems').each($el => {
+                cy.wrap($el).find('.inventory_item_description').invoke('text').should('exist')
+            })
+        })
+        it('product price', () => {
+            cy.get('@inventoryItems').each($el => {
+                cy.wrap($el).find('.inventory_item_price').invoke('text')
+                .should('exist')
+                .and('include', '$')
+            })
         })
         it('functioning Add to Cart button', () => {
-            cy.get('.btn_inventory').first().as('firstItemAddToCartBtn').click()
-            cy.get('@firstItemAddToCartBtn').should('have.text', 'Remove')
-            cy.contains('.shopping_cart_badge', 1)
+            cy.get('@inventoryItems').each($el => {
+                cy.wrap($el).find('.btn_inventory').click()
+                cy.wrap($el).find('.btn_inventory').should('have.text', 'Remove')
+            })
+            cy.get('@inventoryItems').then(el => {
+                cy.get('.shopping_cart_badge').invoke('text').then(text => {
+                    expect(parseInt(text)).to.eql(el.length)
+                })
+            })
         })
     })
 })

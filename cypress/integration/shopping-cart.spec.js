@@ -1,11 +1,7 @@
 describe('Shopping cart link', () => {
     before(() => {
         cy.login()
-        cy.get('body').then(body => {
-            if (body.find('#add-to-cart-sauce-labs-backpack').length > 0) {
-                cy.get('#add-to-cart-sauce-labs-backpack').click()
-            }
-        })
+        cy.addFirstItemIfNotAdded()
     })
     beforeEach(() => {
         Cypress.Cookies.preserveOnce('session-username')

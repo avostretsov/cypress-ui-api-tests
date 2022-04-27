@@ -3,5 +3,19 @@
   "chromeWebSecurity": false,
   "video": false,
   "viewportHeight": 800,
-  "viewportWidth": 1280
+  "viewportWidth": 1280,
+  "reporter": "mochawesome",
+  "reporterOptions": {
+    "reportDir": "cypress/reports",
+    "reportFilename": "cy-report.json",
+    "overwrite": false,
+    "html": false,
+    "json": true
+  },
+  "testFiles": [
+    "login.spec.js",
+    "inventory.spec.js",
+    "shopping-cart.spec.js",
+    "checkout.spec.js"
+  ]
 }

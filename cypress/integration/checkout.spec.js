@@ -3,11 +3,7 @@ const { faker } = require('@faker-js/faker')
 describe('Checkout page', () => {
     before(() => {
         cy.login()
-        cy.get('body').then(body => {
-            if (body.find('#add-to-cart-sauce-labs-backpack').length > 0) {
-                cy.get('#add-to-cart-sauce-labs-backpack').click()
-            }
-        })
+        cy.addFirstItemIfNotAdded()
         cy.get('.shopping_cart_link').click()
         cy.get('#checkout').click()
     })
