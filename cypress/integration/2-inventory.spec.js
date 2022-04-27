@@ -6,33 +6,45 @@ describe('Inventory page', () => {
         cy.get('.inventory_item')
         .its('length').should('be.above', 0)
     })
-    context('First item should include', () => {
+    context('Each item should include', () => {
         beforeEach(() => {
-            cy.get('.inventory_item').first().as('firstItem')
+            cy.get('.inventory_item').as('inventoryItems')
         })
-        it('image', () => {
-            cy.get('@firstItem').find('.inventory_item_img .inventory_item_img').should('have.attr', 'src')
+
+        it('jpg image', () => {
+            cy.get('@inventoryItems').each($el => {
+                cy.wrap($el).find('.inventory_item_img .inventory_item_img')
+                .should('have.attr', 'src')
+                .and('include', '.jpg')
+            })
         })
-        it('name', () => {
-            cy.get('@firstItem').find('.inventory_item_name').invoke('text')
-            .should('exist')
+        it('product name', () => {
+            cy.get('@inventoryItems').each($el => {
+                cy.wrap($el).find('.inventory_item_name').invoke('text').should('exist')
+            })
         })
-        it('description', () => {
-            cy.get('@firstItem').find('.inventory_item_description').invoke('text')
-            .should('exist')
+        it('product description', () => {
+            cy.get('@inventoryItems').each($el => {
+                cy.wrap($el).find('.inventory_item_description').invoke('text').should('exist')
+            })
         })
-        it('price', () => {
-            cy.get('@firstItem').find('.inventory_item_price').invoke('text')
-            .should('exist')
+        it('product price', () => {
+            cy.get('@inventoryItems').each($el => {
+                cy.wrap($el).find('.inventory_item_price').invoke('text')
+                .should('exist')
+                .and('include', '$')
+            })
         })
         it('functioning Add to Cart button', () => {
-            cy.get('@firstItem').find('.btn_inventory').as('firstItemAddToCartBtn').click()
-            cy.get('@firstItemAddToCartBtn').should('have.text', 'Remove')
-            // adding chai's expect assertion as an example
-            cy.get('@firstItemAddToCartBtn').invoke('text').then(text => {
-                expect(text).to.eql('Remove')
+            cy.get('@inventoryItems').each($el => {
+                cy.wrap($el).find('.btn_inventory').click()
+                cy.wrap($el).find('.btn_inventory').should('have.text', 'Remove')
             })
-            cy.contains('.shopping_cart_badge', 1)
+            cy.get('@inventoryItems').then(el => {
+                cy.get('.shopping_cart_badge').invoke('text').then(text => {
+                    expect(parseInt(text)).to.eql(el.length)
+                })
+            })
         })
     })
 })
