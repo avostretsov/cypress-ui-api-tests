@@ -28,6 +28,10 @@ describe('Inventory page', () => {
         it('functioning Add to Cart button', () => {
             cy.get('@firstItem').find('.btn_inventory').as('firstItemAddToCartBtn').click()
             cy.get('@firstItemAddToCartBtn').should('have.text', 'Remove')
+            // adding chai's expect assertion as an example
+            cy.get('@firstItemAddToCartBtn').invoke('text').then(text => {
+                expect(text).to.eql('Remove')
+            })
             cy.contains('.shopping_cart_badge', 1)
         })
     })
