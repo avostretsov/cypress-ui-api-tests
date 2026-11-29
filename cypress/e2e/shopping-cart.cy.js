@@ -3,9 +3,6 @@ describe('Shopping cart link', () => {
         cy.login()
         cy.addFirstItemIfNotAdded()
     })
-    beforeEach(() => {
-        Cypress.Cookies.preserveOnce('session-username')
-    })
     it('should redirect to the Shopping Cart page', () => {
         cy.get('.shopping_cart_link').click()
         cy.url().should('include', '/cart.html')

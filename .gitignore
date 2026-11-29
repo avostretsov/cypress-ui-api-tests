@@ -1,8 +1,6 @@
-# Node artifact files
 node_modules/
-
-# Newman reports
 newman/
-
-# Cypress reports
-reports/
+cypress/reports/
+cypress/screenshots/
+cypress/videos/
+.DS_Store
